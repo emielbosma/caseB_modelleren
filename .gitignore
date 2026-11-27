@@ -1,0 +1,4 @@
+# Virtual environments
+tensorflow_env/
+venv/
+.venv/
