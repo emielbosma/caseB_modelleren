@@ -58,6 +58,49 @@ train_labels.mkdir(parents=True, exist_ok=True)
 val_labels.mkdir(parents=True, exist_ok=True)
 ```
 
+Aangezien de toekomstige structuur is aangemaakt, zal ik nu bezig gaan met de daadwerkelijke testcode.
 
+Ik begin met een kleine EDA, zodat we zeker weten dat de data klopt en deze kunnen gebruiken in de code.
 
+Ik gebruik de onderstaande code om te checken hoeveel afbeeldingen in kunnen worden gelezen.
 
+```python 
+image_folder = Path("complete_images")
+image_files = list(image_folder.glob("*.jpeg"))
+print(f"Found {len(image_files)} images in {image_folder}")
+```
+
+Vervolgens controleer ik de namen van de afbeeldingen:
+
+```python 
+for image in image_files[:5]:
+    print(image.name)
+```
+
+De output ziet er logisch uit.
+
+```python
+coords = pd.read_csv("coords-idc.txt",
+header = None, names = ["image_id", "x1", "y1", "x2", "y2"])
+
+coords.head()
+```
+
+Bovenstaande code leest het tekstbestand in en slaat de coordinaten op in de variabele 'coords'.
+Ook check ik hoeveel coordinaten wij gebruiken:
+
+```python
+print("Coördinates:", len(coords))
+print("Images with coördinates:", coords['image_id'].nunique())
+
+coords.head()
+```
+
+Als laatste deel van deze EDA kijk ik of de afbeeldingen juist geopend kunnen worden:
+```python
+image = Image.open(image_files[0])
+plt.figure(figsize=(10, 6))
+plt.imshow(image)
+plt.axis("off")
+plt.show()
+``` 
