@@ -2,3 +2,14 @@
 tensorflow-env/
 venv/
 .venv/
+.venv-local
+.vscode
+
+# YOLO dataset
+dataset/
+complete_images/
+complete_images.zip
+coords-idc.txt
+
+# YOLO training results
+runs/
