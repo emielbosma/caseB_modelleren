@@ -1,0 +1,6 @@
+AI is gebruikt ter ondersteuning voor dit project.
+Denk hier aan dingen zoals plots verfijnen, code debugging 
+en voor het aanvullen van de `README.md`. 
+
+Emiel Bosma en Isa Bos blijven 
+verantwoordelijk voor het gemaakte werk.
